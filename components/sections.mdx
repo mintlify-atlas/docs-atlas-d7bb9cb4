@@ -482,6 +482,150 @@ Consistent pill-shaped badges with teal accent used across Experience and Projec
   Make sure to add project images to the `/public` folder and reference them correctly in the `image` property.
 </Warning>
 
+---
+
+## Archive Page
+
+The Archive Page (`/src/screen/ArchivePage.tsx`) is a standalone route that displays all projects in a comprehensive table format, providing a complete project history view.
+
+### Component Structure
+
+```tsx src/screen/ArchivePage.tsx
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowUpRight, Monitor, Smartphone } from "lucide-react";
+import { Link } from "react-router-dom";
+import type { ArchiveProject, MousePosition } from "../types";
+
+export default function ArchivePage(): JSX.Element {
+  const [mousePosition, setMousePosition] = useState<MousePosition>({
+    x: 0,
+    y: 0,
+  });
+
+  const allProjects: ArchiveProject[] = [
+    // Project data...
+  ];
+
+  return (
+    <div className="relative min-h-screen bg-navy">
+      {/* Mouse follower gradient */}
+      {/* Archive table */}
+    </div>
+  );
+}
+```
+
+### ArchiveProject Interface
+
+The Archive Page uses a specialized interface optimized for tabular display:
+
+<ParamField path="year" type="string" required>
+  The year the project was completed (e.g., "2026", "2025")
+</ParamField>
+
+<ParamField path="title" type="string" required>
+  The project name
+</ParamField>
+
+<ParamField path="madeAt" type="string" required>
+  Where the project was created (e.g., "Personal", "Cephas ICT Hub", "Freelance")
+</ParamField>
+
+<ParamField path="builtWith" type="string[]" required>
+  Array of technologies used in the project
+</ParamField>
+
+<ParamField path="link" type="string | null" required>
+  URL to the project (or `null` if not available). Use `"#"` for projects without links
+</ParamField>
+
+<ParamField path="linkText" type="string" required>
+  Display text for the link (e.g., "github.com/user/repo", "play.google.com/store/apps")
+</ParamField>
+
+<ParamField path="platform" type='"web" | "mobile"' required>
+  Platform type for display with appropriate icon
+</ParamField>
+
+### Example Archive Project
+
+```tsx
+const archiveProject: ArchiveProject = {
+  year: "2026",
+  title: "Oreno",
+  madeAt: "Personal",
+  builtWith: ["Next.js", "Redis", "Pusher", "PostgreSQL", "Prisma", "Tailwind CSS"],
+  link: "https://oreno.vercel.app/",
+  linkText: "oreno.vercel.app",
+  platform: "web",
+};
+```
+
+### Key Features
+
+<Steps>
+  <Step title="Full-Page Layout">
+    Unlike the main sections, ArchivePage is a standalone route accessed via `/archive`
+  </Step>
+
+  <Step title="Responsive Table">
+    Projects displayed in a table with columns for Year, Project, Made At, Built With, Platform, and Link
+    
+    ```tsx
+    <table className="mt-12 w-full border-collapse text-left">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Project</th>
+          <th className="hidden lg:table-cell">Made at</th>
+          <th className="hidden lg:table-cell">Built with</th>
+          <th className="hidden sm:table-cell">Platform</th>
+          <th className="hidden sm:table-cell">Link</th>
+        </tr>
+      </thead>
+    </table>
+    ```
+  </Step>
+
+  <Step title="Back Navigation">
+    Includes a Link component to return to the homepage
+    
+    ```tsx
+    <Link to="/" className="group mb-2 inline-flex items-center">
+      <ArrowLeft className="mr-1 h-4 w-4" />
+      Jewoola Favour
+    </Link>
+    ```
+  </Step>
+
+  <Step title="Platform Indicators">
+    Shows Web (Monitor icon) or Mobile (Smartphone icon) for each project
+  </Step>
+</Steps>
+
+### Customization
+
+To add projects to the archive, edit the `allProjects` array in `ArchivePage.tsx`:
+
+```tsx src/screen/ArchivePage.tsx
+const allProjects: ArchiveProject[] = [
+  {
+    year: "2026",
+    title: "Your Project Name",
+    madeAt: "Company/Personal",
+    builtWith: ["React", "TypeScript", "Node.js"],
+    link: "https://your-project.com",
+    linkText: "your-project.com",
+    platform: "web", // or "mobile"
+  },
+  // Add more projects...
+];
+```
+
+<Note>
+  The Archive Page displays all projects chronologically, while the Projects section on the homepage shows only featured projects. Keep both lists in sync when adding new work.
+</Note>
+
 ## Related Documentation
 
 <CardGroup cols={2}>
