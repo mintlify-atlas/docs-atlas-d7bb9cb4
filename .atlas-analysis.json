@@ -1,0 +1,70 @@
+{
+  "projectType": "frontend",
+  "projectName": "Favour Portfolio",
+  "projectDescription": "A modern personal portfolio website showcasing projects, skills, and professional experience.",
+  "theme": "willow",
+  "primaryColor": "#64ffda",
+  "lightColor": "#a8b2d1",
+  "darkColor": "#0e172a",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting Started",
+        "pages": [
+          "introduction",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Components",
+        "pages": [
+          "components/overview",
+          "components/navigation",
+          "components/sections"
+        ]
+      },
+      {
+        "group": "Customization",
+        "pages": [
+          "customization/styling",
+          "customization/content",
+          "customization/adding-projects"
+        ]
+      },
+      {
+        "group": "Development",
+        "pages": [
+          "development/project-structure",
+          "development/routing",
+          "development/testing"
+        ]
+      },
+      {
+        "group": "Deployment",
+        "pages": [
+          "deployment/vercel",
+          "deployment/build"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Interactive mouse-following gradient effect",
+    "Responsive navigation with active section highlighting",
+    "Project showcase with web and mobile platform indicators",
+    "Professional experience timeline",
+    "Skills and technologies display",
+    "Archive page for project history",
+    "Smooth scroll navigation",
+    "Tailwind CSS styling with custom color palette"
+  ],
+  "publicApiSurface": [
+    "App - Main application component",
+    "Navigation - Header navigation component with social links",
+    "About - About section component with skills display",
+    "Experience - Professional experience timeline component",
+    "Projects - Featured projects showcase component",
+    "ArchivePage - Complete project archive page",
+    "Types: NavLink, SocialLink, Experience, Project, ArchiveProject, MousePosition"
+  ]
+}
