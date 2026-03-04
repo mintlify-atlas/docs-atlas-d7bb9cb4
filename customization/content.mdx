@@ -1,0 +1,419 @@
+---
+title: 'Content Customization'
+description: 'Learn how to update your personal information, bio, skills, and social links'
+---
+
+## Overview
+
+The About section and Navigation header contain all your personal information. This guide shows you how to customize:
+
+- Personal name and title
+- Bio and introduction text
+- Skills list
+- Social media links
+- Navigation links
+
+## Personal Information
+
+Your personal information is displayed in the `Navigation.tsx` component.
+
+### Updating Name and Title
+
+Open `src/components/Navigation.tsx` and locate these lines:
+
+```tsx title="src/components/Navigation.tsx" {2-3}
+<h1 className="text-4xl font-bold tracking-tight text-slate-lightest sm:text-5xl">
+  <a href="/">Jewoola Favour</a>
+</h1>
+<h2 className="mt-3 text-lg font-medium tracking-tight text-slate-lightest sm:text-xl">
+  Full-Stack Software Developer
+</h2>
+```
+
+<Steps>
+  <Step title="Update Your Name">
+    Replace `"Jewoola Favour"` with your name:
+
+    ```tsx
+    <a href="/">Your Name Here</a>
+    ```
+  </Step>
+
+  <Step title="Update Your Title">
+    Replace the job title:
+
+    ```tsx
+    <h2 className="mt-3 text-lg font-medium tracking-tight text-slate-lightest sm:text-xl">
+      Frontend Developer // UX Engineer // Your Title
+    </h2>
+    ```
+  </Step>
+
+  <Step title="Update Your Tagline">
+    Modify the introduction paragraph:
+
+    ```tsx
+    <p className="mt-4 max-w-xs leading-normal">
+      Your custom tagline describing what you do and what makes you unique.
+    </p>
+    ```
+  </Step>
+</Steps>
+
+## About Section Bio
+
+The About section (`src/components/sections/About.tsx`) contains your detailed biography.
+
+### Current Bio Structure
+
+The bio is split into three paragraphs:
+
+```tsx title="src/components/sections/About.tsx"
+<div className="space-y-4 text-slate leading-relaxed">
+  <p>
+    Hi! I'm Favour, a Full-Stack Software Developer who enjoys building
+    meaningful digital experiences. I currently work at{" "}
+    <a href="https://www.ennovatelab.com/" ...>
+      Ennovate Lab
+    </a>
+    , where I design and build end-to-end mobile and web applications...
+  </p>
+
+  <p>
+    I'm also the creator of{" "}
+    <a href="https://www.studypady.com.ng/" ...>
+      Studypadi
+    </a>{" "}
+    (formerly LauHub), a growing education software...
+  </p>
+
+  <p>
+    Outside of code, I love mentoring junior devs and I'm a Computer
+    Science graduate from{" "}
+    <a href="https://www.lautech.edu.ng/" ...>
+      LAUTECH
+    </a>
+    ...
+  </p>
+</div>
+```
+
+### Customizing Your Bio
+
+<Steps>
+  <Step title="Edit the Introduction">
+    Update the first paragraph with your introduction:
+
+    ```tsx
+    <p>
+      Hi! I'm [Your Name], a [Your Role] who specializes in [Your Specialty].
+      I currently work at{" "}
+      <a
+        href="https://yourcompany.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium text-slate-lightest hover:text-teal transition-colors"
+      >
+        Your Company
+      </a>
+      , where I [describe what you do].
+    </p>
+    ```
+  </Step>
+
+  <Step title="Add Your Projects/Achievements">
+    Customize the second paragraph:
+
+    ```tsx
+    <p>
+      I'm also the creator of{" "}
+      <a
+        href="https://yourproject.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium text-slate-lightest hover:text-teal transition-colors"
+      >
+        Your Project Name
+      </a>
+      , [brief description of your project and its impact].
+    </p>
+    ```
+  </Step>
+
+  <Step title="Share Personal Details">
+    Update the third paragraph with personal information:
+
+    ```tsx
+    <p>
+      Outside of code, I [your hobbies/interests]. I graduated from{" "}
+      <a
+        href="https://youruniversity.edu/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium text-slate-lightest hover:text-teal transition-colors"
+      >
+        Your University
+      </a>
+      {" "}with a degree in [Your Degree].
+    </p>
+    ```
+  </Step>
+</Steps>
+
+<Note>
+  Keep your bio concise and focused. Aim for 2-3 short paragraphs that highlight your expertise, current work, and personality.
+</Note>
+
+## Skills List
+
+Update your skills in `src/components/sections/About.tsx`:
+
+### Current Skills Array
+
+```tsx title="src/components/sections/About.tsx"
+const skills: string[] = [
+  "React Native",
+  "React",
+  "JavaScript",
+  "TypeScript",
+  "Redux/Redux Toolkit/Zustand",
+  "TanStack",
+  "Node.js",
+  "Golang",
+  "Firebase/Supabase",
+  "MongoDB",
+  "PostgreSQL",
+  "REST APIs",
+  "Docker",
+  "Linux",
+  "AWS",
+  "Azure",
+  "DevOps",
+  "Git",
+  "Microservices",
+];
+```
+
+### Customizing Your Skills
+
+<Steps>
+  <Step title="Replace with Your Skills">
+    Update the skills array with technologies you work with:
+
+    ```tsx
+    const skills: string[] = [
+      "React",
+      "Vue.js",
+      "TypeScript",
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "GraphQL",
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "Jest",
+    ];
+    ```
+  </Step>
+
+  <Step title="Organize by Category (Optional)">
+    You can group skills, but keep them as simple strings in the array:
+
+    ```tsx
+    const skills: string[] = [
+      // Frontend
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      // Backend
+      "Node.js",
+      "Express",
+      "GraphQL",
+      // Database
+      "PostgreSQL",
+      "Redis",
+      "MongoDB",
+      // DevOps
+      "Docker",
+      "AWS",
+      "GitHub Actions",
+    ];
+    ```
+  </Step>
+</Steps>
+
+The skills are automatically displayed in a 3-column grid with teal bullet points.
+
+<Warning>
+  List only skills you're genuinely proficient in. This list often becomes a talking point in interviews.
+</Warning>
+
+## Social Links
+
+Social links are configured in `src/components/Navigation.tsx`.
+
+### Current Social Links
+
+```tsx title="src/components/Navigation.tsx"
+import { Github, Linkedin, Instagram, Twitter, Youtube } from "lucide-react";
+
+const socialLinks: SocialLink[] = [
+  { name: "GitHub", href: "https://github.com/JEWOOLAFAVOUR", icon: Github },
+  {
+    name: "LinkedIn",
+    href: "https://linkedin.com/in/jewoolafavour",
+    icon: Linkedin,
+  },
+  {
+    name: "YouTube",
+    href: "https://www.youtube.com/@lacademos982",
+    icon: Youtube,
+  },
+  { name: "Twitter", href: "https://x.com/favourlop", icon: Twitter },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/jewoolafavourgbemi/",
+    icon: Instagram,
+  },
+];
+```
+
+### Adding/Updating Social Links
+
+<Steps>
+  <Step title="Update Existing Links">
+    Replace the URLs with your social media profiles:
+
+    ```tsx
+    const socialLinks: SocialLink[] = [
+      { name: "GitHub", href: "https://github.com/yourusername", icon: Github },
+      { name: "LinkedIn", href: "https://linkedin.com/in/yourusername", icon: Linkedin },
+      { name: "Twitter", href: "https://x.com/yourusername", icon: Twitter },
+    ];
+    ```
+  </Step>
+
+  <Step title="Remove Unwanted Links">
+    Simply delete entries from the array:
+
+    ```tsx
+    // Remove Instagram and YouTube, keep only GitHub, LinkedIn, Twitter
+    const socialLinks: SocialLink[] = [
+      { name: "GitHub", href: "https://github.com/yourusername", icon: Github },
+      { name: "LinkedIn", href: "https://linkedin.com/in/yourusername", icon: Linkedin },
+      { name: "Twitter", href: "https://x.com/yourusername", icon: Twitter },
+    ];
+    ```
+  </Step>
+
+  <Step title="Add New Social Links">
+    Import the icon from lucide-react and add to the array:
+
+    ```tsx
+    import { Github, Linkedin, Mail, Globe } from "lucide-react";
+
+    const socialLinks: SocialLink[] = [
+      // ... existing links
+      { name: "Email", href: "mailto:your@email.com", icon: Mail },
+      { name: "Website", href: "https://yourblog.com", icon: Globe },
+    ];
+    ```
+  </Step>
+</Steps>
+
+### Available Icons
+
+Common social media icons from [Lucide React](https://lucide.dev):
+
+- `Github`
+- `Linkedin`
+- `Twitter` / `X`
+- `Instagram`
+- `Youtube`
+- `Facebook`
+- `Mail`
+- `Globe`
+- `Dribbble`
+- `Twitch`
+
+## Navigation Links
+
+The main navigation links are also in `Navigation.tsx`:
+
+```tsx title="src/components/Navigation.tsx"
+const navLinks: NavLink[] = [
+  { name: "ABOUT", href: "#about", id: "about" },
+  { name: "EXPERIENCE", href: "#experience", id: "experience" },
+  { name: "PROJECTS", href: "#projects", id: "projects" },
+  { name: "ARCHIVE", href: "#archive", id: "archive" },
+];
+```
+
+<Note>
+  These links correspond to section IDs in your components. If you add or remove sections, update these navigation links accordingly.
+</Note>
+
+## TypeScript Types
+
+The social and navigation links use TypeScript interfaces defined in `src/types/index.ts`:
+
+```tsx title="src/types/index.ts"
+export interface NavLink {
+  name: string;
+  href: string;
+  id: string;
+}
+
+export interface SocialLink {
+  name: string;
+  href: string;
+  icon: LucideIcon;
+}
+```
+
+You don't need to modify these types unless you're adding custom properties.
+
+## Resume Link
+
+Update the resume link in `Navigation.tsx` and `Experience.tsx`:
+
+```tsx
+<a
+  href="/resume.pdf"  // Update this path
+  target="_blank"
+  rel="noopener noreferrer"
+  className="group inline-flex items-center font-medium leading-tight text-slate-lightest"
+>
+  View Full Résumé
+</a>
+```
+
+<Steps>
+  <Step title="Add Your Resume">
+    Place your PDF resume in the `public` folder as `resume.pdf`
+  </Step>
+
+  <Step title="Or Update the Path">
+    If your resume has a different name or location:
+
+    ```tsx
+    href="/my-resume.pdf"
+    // or external link
+    href="https://drive.google.com/your-resume-link"
+    ```
+  </Step>
+</Steps>
+
+## Quick Checklist
+
+Before deploying, ensure you've updated:
+
+- [ ] Name and title in `Navigation.tsx`
+- [ ] Bio paragraphs in `About.tsx`
+- [ ] Skills list in `About.tsx`
+- [ ] Social media links in `Navigation.tsx`
+- [ ] Resume file in `public/` folder
+- [ ] All external links point to your profiles
+- [ ] Email links use your address

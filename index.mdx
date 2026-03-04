@@ -1,97 +1,250 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: Welcome to Favour Portfolio Documentation
+description: Build your own modern personal portfolio website with React, TypeScript, and Tailwind CSS
 ---
 
-## Setting up
+<div className="relative min-h-[600px] -mx-8 -mt-8 mb-16 overflow-hidden bg-gradient-to-br from-[#0e172a] via-[#1a1d27] to-[#0e172a] dark:from-[#0e172a] dark:via-[#1a1d27] dark:to-[#0e172a]">
+  {/* Decorative gradient overlay */}
+  <div className="absolute inset-0 bg-gradient-to-r from-[#64ffda]/10 via-transparent to-[#64ffda]/5"></div>
+  
+  <div className="relative max-w-6xl mx-auto px-6 sm:px-8 py-20 lg:py-24">
+    <div className="grid lg:grid-cols-12 gap-8 items-center">
+      {/* Left column - Content */}
+      <div className="lg:col-span-7">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white dark:text-white mb-6">
+          Build Your Portfolio <span className="text-[#64ffda]">With Style</span>
+        </h1>
+        
+        <p className="text-lg sm:text-xl text-gray-300 dark:text-gray-300 max-w-2xl mb-8">
+          A modern, responsive personal portfolio template featuring interactive effects, smooth animations, and a clean design system built with React and Tailwind CSS.
+        </p>
+        
+        <div className="flex flex-wrap gap-4">
+          <a 
+            href="/quickstart" 
+            className="inline-flex items-center px-6 py-3 rounded-lg bg-[#64ffda] text-[#0e172a] font-semibold hover:bg-[#52e8c8] transition-colors"
+          >
+            Get Started
+            <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          
+          <a 
+            href="/components/overview" 
+            className="inline-flex items-center px-6 py-3 rounded-lg border-2 border-white/30 bg-white/10 text-white font-semibold hover:bg-white/20 hover:border-[#64ffda]/50 transition-colors"
+          >
+            Explore Components
+          </a>
+        </div>
+      </div>
+      
+      {/* Right column - Visual */}
+      <div className="lg:col-span-5 hidden lg:block">
+        <div className="relative">
+          <div className="absolute inset-0 bg-[#64ffda]/20 blur-3xl rounded-full"></div>
+          <div className="relative bg-[#1a1d27]/80 border border-[#64ffda]/30 rounded-2xl p-8 backdrop-blur">
+            <div className="space-y-4">
+              <div className="h-3 bg-[#64ffda]/60 rounded w-3/4"></div>
+              <div className="h-3 bg-[#a8b2d1]/40 rounded w-full"></div>
+              <div className="h-3 bg-[#a8b2d1]/40 rounded w-5/6"></div>
+              <div className="grid grid-cols-3 gap-3 mt-6">
+                <div className="h-16 bg-[#64ffda]/20 rounded-lg"></div>
+                <div className="h-16 bg-[#64ffda]/20 rounded-lg"></div>
+                <div className="h-16 bg-[#64ffda]/20 rounded-lg"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-Get your documentation site up and running in minutes.
+{/* Quick Start Section */}
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white mb-4">
+    Quick start
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Get your portfolio up and running in minutes
+  </p>
+  
+  <Steps>
+    <Step title="Clone the repository">
+      Clone the project to your local machine:
+      
+      ```bash
+      git clone https://github.com/JEWOOLAFAVOUR/favour-portfolio-v1.git
+      cd favour-portfolio-v1
+      ```
+    </Step>
+    
+    <Step title="Install dependencies">
+      Install all required packages using npm:
+      
+      ```bash
+      npm install
+      ```
+      
+      This will install React, Tailwind CSS, Lucide React icons, and all development dependencies.
+    </Step>
+    
+    <Step title="Start the development server">
+      Run the development server to preview your portfolio:
+      
+      ```bash
+      npm run dev
+      ```
+      
+      Your site will be available at `http://localhost:5173/`
+    </Step>
+    
+    <Step title="Customize your content">
+      Update the content in the components to match your personal information:
+      
+      - Edit `src/components/sections/About.tsx` for your bio and skills
+      - Update `src/components/sections/Experience.tsx` with your work history
+      - Add your projects in `src/components/sections/Projects.tsx`
+      
+      <Tip>All changes auto-reload in the browser thanks to Vite's hot module replacement.</Tip>
+    </Step>
+  </Steps>
+</div>
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+{/* Features Section */}
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white mb-4">
+    Key features
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Everything you need to build a professional portfolio
+  </p>
+  
+  <CardGroup cols={2}>
+    <Card title="Interactive Effects" icon="sparkles" href="/components/overview">
+      Mouse-following gradient overlay and smooth scroll animations create an engaging user experience.
+    </Card>
+    
+    <Card title="Responsive Design" icon="mobile" href="/customization/styling">
+      Fully responsive layout that looks great on desktop, tablet, and mobile devices.
+    </Card>
+    
+    <Card title="Component-Based" icon="cube" href="/components/navigation">
+      Modular React components make it easy to customize and extend your portfolio.
+    </Card>
+    
+    <Card title="Type-Safe" icon="shield-check" href="/development/project-structure">
+      Built with TypeScript for better development experience and fewer runtime errors.
+    </Card>
+    
+    <Card title="Modern Styling" icon="paintbrush" href="/customization/styling">
+      Tailwind CSS provides a utility-first approach with a custom color palette.
+    </Card>
+    
+    <Card title="Easy Deployment" icon="rocket" href="/deployment/vercel">
+      Deploy to Vercel, Netlify, or any static hosting platform in minutes.
+    </Card>
+  </CardGroup>
+</div>
 
-## Make it yours
+{/* Explore Documentation Section */}
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-white mb-4">
+    Explore the documentation
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Learn how to customize and extend your portfolio
+  </p>
+  
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <a href="/components/overview" className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#64ffda] dark:hover:border-[#64ffda] overflow-hidden no-underline transition-colors bg-white dark:bg-[#1a1d27]">
+      <div className="p-6">
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2 group-hover:text-[#64ffda] transition-colors">
+          Component Guide
+        </h3>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+          Deep dive into each component, from the navigation system to project showcases and experience timelines.
+        </p>
+        <div className="flex items-center text-sm font-medium text-[#64ffda]">
+          <span>Explore components</span>
+          <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </div>
+    </a>
+    
+    <a href="/customization/content" className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#64ffda] dark:hover:border-[#64ffda] overflow-hidden no-underline transition-colors bg-white dark:bg-[#1a1d27]">
+      <div className="p-6">
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2 group-hover:text-[#64ffda] transition-colors">
+          Customization
+        </h3>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+          Learn how to customize colors, fonts, content, and add your own projects and experiences.
+        </p>
+        <div className="flex items-center text-sm font-medium text-[#64ffda]">
+          <span>Start customizing</span>
+          <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </div>
+    </a>
+    
+    <a href="/development/project-structure" className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#64ffda] dark:hover:border-[#64ffda] overflow-hidden no-underline transition-colors bg-white dark:bg-[#1a1d27]">
+      <div className="p-6">
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2 group-hover:text-[#64ffda] transition-colors">
+          Development Guide
+        </h3>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+          Understand the project structure, routing system, and testing setup for development.
+        </p>
+        <div className="flex items-center text-sm font-medium text-[#64ffda]">
+          <span>Learn more</span>
+          <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </div>
+    </a>
+    
+    <a href="/deployment/vercel" className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#64ffda] dark:hover:border-[#64ffda] overflow-hidden no-underline transition-colors bg-white dark:bg-[#1a1d27]">
+      <div className="p-6">
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2 group-hover:text-[#64ffda] transition-colors">
+          Deployment
+        </h3>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+          Step-by-step instructions for deploying your portfolio to Vercel or other hosting platforms.
+        </p>
+        <div className="flex items-center text-sm font-medium text-[#64ffda]">
+          <span>Deploy now</span>
+          <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
 
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
-  </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
-  </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
-  </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
-  </Card>
-</Columns>
-
-## Create beautiful pages
-
-Everything you need to create world-class documentation.
-
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+{/* CTA Section */}
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <div className="rounded-2xl bg-gradient-to-r from-[#0e172a] to-[#1a1d27] dark:from-[#0e172a] dark:to-[#1a1d27] border border-[#64ffda]/30 p-8 sm:p-12">
+    <h2 className="text-2xl sm:text-3xl font-semibold text-white dark:text-white mb-4">
+      Ready to build your portfolio?
+    </h2>
+    <p className="text-base text-gray-300 dark:text-gray-300 mb-6 max-w-2xl">
+      Follow the quickstart guide to get your portfolio up and running in under 5 minutes.
+    </p>
+    <a 
+      href="/quickstart" 
+      className="inline-flex items-center px-6 py-3 rounded-lg bg-[#64ffda] text-[#0e172a] font-semibold hover:bg-[#52e8c8] transition-colors"
+    >
+      Get Started Now
+      <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+      </svg>
+    </a>
+  </div>
+</div>

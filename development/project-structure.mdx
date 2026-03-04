@@ -1,0 +1,193 @@
+---
+title: Project Structure
+description: Overview of the Favour Portfolio codebase organization and key directories
+---
+
+This page provides an overview of how the Favour Portfolio project is organized, including the folder structure, key files, and where different parts of the application live.
+
+## Technology Stack
+
+The project is built with:
+
+- **React 18.3.1** - UI library
+- **TypeScript 5.9.3** - Type-safe JavaScript
+- **Vite 6.0.1** - Build tool and dev server
+- **React Router DOM 7.0.2** - Client-side routing
+- **Tailwind CSS 3.4.16** - Utility-first CSS framework
+- **Vitest 4.0.17** - Unit testing framework
+- **Lucide React** - Icon library
+
+## Root Directory Structure
+
+```
+favour-portfolio/
+├── public/                    # Static assets
+├── src/                       # Source code
+├── index.html                 # HTML entry point
+├── package.json               # Dependencies and scripts
+├── tsconfig.json              # TypeScript base config
+├── tsconfig.app.json          # TypeScript app config
+├── vite.config.js             # Vite configuration
+├── vitest.config.ts           # Vitest test configuration
+├── tailwind.config.js         # Tailwind CSS configuration
+├── postcss.config.js          # PostCSS configuration
+└── vercel.json                # Vercel deployment config
+```
+
+## Source Directory (`src/`)
+
+The `src/` directory contains all application source code:
+
+```
+src/
+├── components/                # React components
+│   ├── sections/              # Main section components
+│   │   ├── About.tsx          # About section
+│   │   ├── Experience.tsx     # Experience timeline
+│   │   └── Projects.tsx       # Projects showcase
+│   └── Navigation.tsx         # Navigation/header component
+├── routes/                    # Routing configuration
+│   └── index.tsx              # Routes setup with react-router
+├── screen/                    # Page-level components
+│   └── ArchivePage.tsx        # Full projects archive page
+├── test/                      # Test files
+│   ├── components/            # Component tests
+│   │   ├── About.test.tsx
+│   │   ├── ArchivePage.test.tsx
+│   │   ├── Experience.test.tsx
+│   │   ├── Navigation.test.tsx
+│   │   └── Projects.test.tsx
+│   └── setup.ts               # Test environment setup
+├── types/                     # TypeScript type definitions
+│   └── index.ts               # Shared type interfaces
+├── App.tsx                    # Main App component (home page)
+├── main.tsx                   # Application entry point
+└── index.css                  # Global styles and Tailwind imports
+```
+
+## Key Files
+
+### Entry Points
+
+**`src/main.tsx`** - Application bootstrap file
+
+```tsx
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import Routes from "./routes";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <Routes />
+  </StrictMode>,
+);
+```
+
+**`src/App.tsx`** - Main home page component that composes all sections
+
+### Configuration Files
+
+**`vite.config.js`** - Vite configuration with path aliases
+
+```js
+import path from "path"
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+})
+```
+
+This enables importing with `@/` prefix (e.g., `import { Project } from "@/types"`).
+
+**`tsconfig.json`** - TypeScript configuration with path mapping
+
+```json
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+```
+
+### Type Definitions
+
+**`src/types/index.ts`** - Central location for all TypeScript interfaces
+
+Key types defined:
+- `NavLink` - Navigation link structure
+- `SocialLink` - Social media link with icon
+- `Experience` - Work experience data
+- `Project` - Featured project data
+- `ArchiveProject` - Archive page project data
+- `MousePosition` - Mouse tracking for gradient effect
+
+## Public Directory
+
+The `public/` directory contains static assets:
+
+```
+public/
+├── honour_world_screenshot.png
+├── irisi_fashion_screenshot.png
+├── jtb_screenshot.png
+├── oreno_screenshot.app.jpeg
+├── profile_pic.jpg
+├── resume.pdf
+├── skill_remit_screenshot.png
+├── studypady_screenshot.png
+├── vicky_best_screenshot.png
+└── website_preview.png
+```
+
+These files are accessible at `/filename` in the application.
+
+## Component Organization
+
+### Sections vs Screens
+
+- **`components/sections/`** - Reusable sections that appear on the home page
+  - `About.tsx` - Introduction and skills
+  - `Experience.tsx` - Work timeline
+  - `Projects.tsx` - Featured projects
+
+- **`screen/`** - Full page components
+  - `ArchivePage.tsx` - Standalone archive page with all projects
+
+### Shared Components
+
+- **`components/Navigation.tsx`** - Header with navigation links and social media icons
+
+## Path Aliases
+
+The project uses the `@/` alias for cleaner imports:
+
+```tsx
+// Instead of:
+import { Project } from "../../types";
+
+// You can use:
+import { Project } from "@/types";
+```
+
+## Development Patterns
+
+1. **Component Co-location** - Components are organized by feature/section
+2. **Type Safety** - All interfaces are defined in `src/types/index.ts`
+3. **Test Mirroring** - Test files mirror the source structure in `src/test/`
+4. **Single Entry** - All routes are configured in `src/routes/index.tsx`
+
+## Next Steps
+
+- Learn about [Routing](/development/routing) configuration
+- Understand the [Testing](/development/testing) setup

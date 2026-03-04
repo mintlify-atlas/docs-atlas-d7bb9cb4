@@ -1,0 +1,494 @@
+---
+title: Section Components
+description: Documentation for About, Experience, and Projects section components with their props and data structures
+icon: 'table-rows'
+---
+
+## Overview
+
+The portfolio includes three main section components that make up the scrollable content area:
+
+- **About** - Personal introduction and skills list
+- **Experience** - Professional work history timeline
+- **Projects** - Featured projects showcase
+
+All section components are located in `/src/components/sections/` and share common styling patterns.
+
+<CardGroup cols={3}>
+  <Card title="About" icon="user" href="#about-section">
+    Introduction, bio, and tech skills
+  </Card>
+  <Card title="Experience" icon="briefcase" href="#experience-section">
+    Work history with timeline
+  </Card>
+  <Card title="Projects" icon="folder-open" href="#projects-section">
+    Featured portfolio projects
+  </Card>
+</CardGroup>
+
+---
+
+## About Section
+
+The About component (`/src/components/sections/About.tsx`) provides a personal introduction and displays a list of technologies.
+
+### Component Structure
+
+```tsx
+import React from "react";
+
+export default function About(): JSX.Element {
+  const skills: string[] = [
+    "React Native",
+    "React",
+    "JavaScript",
+    "TypeScript",
+    // ... more skills
+  ];
+
+  return (
+    <section
+      id="about"
+      className="mb-12 scroll-mt-16 md:mb-16 lg:mb-20 lg:scroll-mt-24"
+    >
+      {/* Content */}
+    </section>
+  );
+}
+```
+
+### Skills Array
+
+Skills are defined as a simple string array:
+
+```tsx
+const skills: string[] = [
+  "React Native",
+  "React",
+  "JavaScript",
+  "TypeScript",
+  "Redux/Redux Toolkit/Zustand",
+  "TanStack",
+  "Node.js",
+  "Golang",
+  "Firebase/Supabase",
+  "MongoDB",
+  "PostgreSQL",
+  "REST APIs",
+  "Docker",
+  "Linux",
+  "AWS",
+  "Azure",
+  "DevOps",
+  "Git",
+  "Microservices",
+];
+```
+
+### Layout Features
+
+<Steps>
+  <Step title="Sticky Header">
+    Section title becomes sticky on mobile with backdrop blur effect
+    ```tsx
+    className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-navy/75 px-6 py-5 backdrop-blur"
+    ```
+  </Step>
+  <Step title="Bio Paragraphs">
+    Three paragraphs with company/project links styled with hover effects
+  </Step>
+  <Step title="Skills Grid">
+    3-column grid layout displaying skills with teal arrow indicators
+    ```tsx
+    <ul className="grid grid-cols-3 gap-x-4 gap-y-2 text-sm">
+      {skills.map((skill) => (
+        <li key={skill} className="flex items-center gap-2">
+          <span className="text-teal">▹</span>
+          {skill}
+        </li>
+      ))}
+    </ul>
+    ```
+  </Step>
+</Steps>
+
+### Customization
+
+To update the About section:
+
+1. Edit the bio paragraphs (lines 39-82)
+2. Update the `skills` array with your technologies
+3. Modify link `href` attributes to your profiles/companies
+
+---
+
+## Experience Section
+
+The Experience component (`/src/components/sections/Experience.tsx`) displays a professional work history timeline.
+
+### Experience Interface
+
+<ParamField path="duration" type="string" required>
+  The time period for the position (e.g., "OCT 2025 — PRESENT")
+</ParamField>
+
+<ParamField path="title" type="string" required>
+  Job title (e.g., "Software Developer")
+</ParamField>
+
+<ParamField path="company" type="string" required>
+  Company or organization name
+</ParamField>
+
+<ParamField path="url" type="string | null" required>
+  Link to the company website, or `null` if unavailable
+</ParamField>
+
+<ParamField path="description" type="string" required>
+  Brief description of role responsibilities and achievements
+</ParamField>
+
+<ParamField path="skills" type="string[]" required>
+  Array of technologies and tools used in this role
+</ParamField>
+
+### Type Definition
+
+```typescript
+export interface Experience {
+  duration: string;
+  title: string;
+  company: string;
+  url: string | null;
+  description: string;
+  skills: string[];
+}
+```
+
+Defined in `/src/types/index.ts:17-24`
+
+### Example Data
+
+```tsx
+const experiences: Experience[] = [
+  {
+    duration: "OCT 2025 — PRESENT",
+    title: "Software Developer",
+    company: "Ennovate Lab",
+    url: "https://www.ennovatelab.com/",
+    description:
+      "Designing and developing scalable full-stack applications with a focus on clean architecture and robust performance. Implementing backend services and collaborating with cross-functional teams to deliver high-quality solutions.",
+    skills: [
+      "React Native",
+      "React",
+      "Tailwind",
+      "Node.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Golang",
+      "Docker",
+      "Azure",
+    ],
+  },
+  // More experiences...
+];
+```
+
+### Visual Features
+
+<CardGroup cols={2}>
+  <Card title="Hover Effects" icon="hand-pointer">
+    Cards get a subtle background color and shadow on hover with smooth transitions
+  </Card>
+  <Card title="Group Opacity" icon="eye">
+    Non-hovered cards fade slightly when any card is hovered
+  </Card>
+  <Card title="External Link Icon" icon="arrow-up-right-from-square">
+    ArrowUpRight icon animates on hover with translate transform
+  </Card>
+  <Card title="Skill Badges" icon="tags">
+    Technologies displayed as pill-shaped badges with teal accent
+  </Card>
+</CardGroup>
+
+### Grid Layout
+
+Uses CSS Grid with responsive columns:
+
+```tsx
+<div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-10 md:gap-8">
+  <header className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-slate sm:col-span-2">
+    {exp.duration}
+  </header>
+  <div className="z-10 sm:col-span-6">
+    {/* Job title, description, skills */}
+  </div>
+</div>
+```
+
+- Duration: 2 columns on small screens and up
+- Content: 6 columns on small screens and up
+
+### Resume Link
+
+Includes a call-to-action link at the bottom:
+
+```tsx
+<a
+  href="/resume.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="group inline-flex items-center font-medium leading-tight text-slate-lightest"
+>
+  <span className="border-b border-transparent pb-px transition group-hover:border-teal">
+    View Full Résumé
+  </span>
+  <ArrowUpRight className="ml-1 h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+</a>
+```
+
+---
+
+## Projects Section
+
+The Projects component (`/src/components/sections/Projects.tsx`) showcases featured work with images, descriptions, and technology tags.
+
+### Project Interface
+
+<ParamField path="title" type="string" required>
+  Project name
+</ParamField>
+
+<ParamField path="description" type="string" required>
+  Brief project description highlighting key features
+</ParamField>
+
+<ParamField path="url" type="string" required>
+  Link to live project or app store listing
+</ParamField>
+
+<ParamField path="image" type="string" required>
+  Path to project screenshot/preview image (relative to public folder)
+</ParamField>
+
+<ParamField path="skills" type="string[]" required>
+  Technologies and tools used to build the project
+</ParamField>
+
+<ParamField path="stars" type="number | null" required>
+  GitHub stars count, or `null` if not applicable
+</ParamField>
+
+<ParamField path="featured" type="boolean" required>
+  Whether the project should be featured (currently all are `true`)
+</ParamField>
+
+<ParamField path="platform" type="'web' | 'mobile'" required>
+  Target platform for the project
+</ParamField>
+
+### Type Definition
+
+```typescript
+export interface Project {
+  title: string;
+  description: string;
+  url: string;
+  image: string;
+  skills: string[];
+  stars: number | null;
+  featured: boolean;
+  platform: "web" | "mobile";
+}
+```
+
+Defined in `/src/types/index.ts:27-36`
+
+### Example Data
+
+```tsx
+const projects: Project[] = [
+  {
+    title: "Oreno",
+    description:
+      "Your daily standup companion. Track progress, manage tasks, and walk into every meeting prepared. Features real-time collaboration and smart auto-linking of completed tasks to standup reports.",
+    url: "https://oreno.vercel.app/",
+    image: "/oreno_screenshot.app.jpeg",
+    skills: [
+      "Next.js",
+      "Redis",
+      "Pusher",
+      "PostgreSQL",
+      "Prisma",
+      "Tailwind CSS",
+      "WebSocket",
+      "OAuth 2.0",
+      "Zustand",
+    ],
+    stars: null,
+    featured: true,
+    platform: "web",
+  },
+  // More projects...
+];
+```
+
+### Platform Indicators
+
+Projects display platform-specific icons:
+
+```tsx
+{project.platform === "web" ? (
+  <>
+    <Monitor className="h-3 w-3" />
+    <span>Web</span>
+  </>
+) : (
+  <>
+    <Smartphone className="h-3 w-3" />
+    <span>Mobile</span>
+  </>
+)}
+```
+
+<Note>
+  Platform indicators use Lucide React's `Monitor` and `Smartphone` icons to quickly communicate the project type.
+</Note>
+
+### Image Display
+
+Project images are displayed in an aspect-ratio container:
+
+```tsx
+<div className="sm:order-1 sm:col-span-2">
+  <div className="aspect-video rounded border-2 border-navy-light bg-navy-light/50 overflow-hidden">
+    <img
+      src={project.image}
+      alt={project.title}
+      className="w-full h-full object-cover"
+    />
+  </div>
+</div>
+```
+
+### GitHub Stars (Optional)
+
+If a project has a `stars` value, it displays:
+
+```tsx
+{project.stars && (
+  <a
+    href={project.url}
+    className="relative mt-2 inline-flex items-center text-sm font-medium text-slate hover:text-teal"
+  >
+    <Star className="mr-1 h-3 w-3" />
+    <span>{project.stars}</span>
+  </a>
+)}
+```
+
+### Archive Link
+
+Includes a navigation button to the full project archive:
+
+```tsx
+<button
+  onClick={() => navigate("/archive")}
+  className="group inline-flex items-center font-medium leading-tight text-slate-lightest hover:text-teal transition-colors cursor-pointer"
+>
+  <span className="border-b border-transparent pb-px transition group-hover:border-teal">
+    View Full Project Archive
+  </span>
+  <ArrowUpRight className="ml-1 h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+</button>
+```
+
+---
+
+## Common Section Patterns
+
+All section components share these patterns:
+
+### Section ID and Scroll Behavior
+
+```tsx
+<section
+  id="about" // or "experience", "projects"
+  className="mb-12 scroll-mt-16 md:mb-16 lg:mb-20 lg:scroll-mt-24"
+>
+```
+
+- `scroll-mt-*` provides offset when scrolling to anchor links
+- `id` must match the `NavLink.id` for active state tracking
+
+### Sticky Section Headers
+
+```tsx
+<div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-navy/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
+  <h2 className="text-sm font-bold uppercase tracking-widest text-slate-lightest lg:sr-only">
+    {/* Section Title */}
+  </h2>
+</div>
+```
+
+<Info>
+  Section headers are sticky on mobile/tablet for orientation, but hidden on desktop since the navigation sidebar is always visible.
+</Info>
+
+### Group Hover Effects
+
+```tsx
+<div className="group relative grid ...">
+  <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-navy-light/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg"></div>
+  {/* Content with z-10 to appear above background */}
+</div>
+```
+
+This creates a subtle background effect on hover without affecting layout.
+
+### Skill/Technology Badges
+
+```tsx
+<ul className="mt-2 flex flex-wrap" aria-label="Technologies used">
+  {skills.map((skill) => (
+    <li key={skill} className="mr-1.5 mt-2">
+      <div className="flex items-center rounded-full bg-teal/10 px-3 py-1 text-xs font-medium leading-5 text-teal">
+        {skill}
+      </div>
+    </li>
+  ))}
+</ul>
+```
+
+Consistent pill-shaped badges with teal accent used across Experience and Projects.
+
+---
+
+## Updating Section Data
+
+<Steps>
+  <Step title="About Section">
+    Edit the `skills` array and bio paragraphs directly in `/src/components/sections/About.tsx:4-25` and lines 39-82.
+  </Step>
+  <Step title="Experience Section">
+    Add/edit objects in the `experiences` array in `/src/components/sections/Experience.tsx:5-60`.
+  </Step>
+  <Step title="Projects Section">
+    Add/edit objects in the `projects` array in `/src/components/sections/Projects.tsx:7-96`.
+  </Step>
+</Steps>
+
+<Warning>
+  Make sure to add project images to the `/public` folder and reference them correctly in the `image` property.
+</Warning>
+
+## Related Documentation
+
+<CardGroup cols={2}>
+  <Card title="Component Overview" icon="boxes" href="/components/overview">
+    Understand the overall architecture and how components work together
+  </Card>
+  <Card title="Navigation Component" icon="compass" href="/components/navigation">
+    Learn about the Navigation sidebar and active section tracking
+  </Card>
+</CardGroup>

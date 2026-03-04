@@ -1,0 +1,163 @@
+---
+title: Deploy to Vercel
+description: Step-by-step guide to deploy your Favour Portfolio on Vercel
+---
+
+This guide walks you through deploying the Favour Portfolio to Vercel, the recommended hosting platform for Vite-based React applications.
+
+## Prerequisites
+
+Before deploying, ensure you have:
+
+- A [Vercel account](https://vercel.com/signup)
+- Your project pushed to a Git repository (GitHub, GitLab, or Bitbucket)
+- The portfolio built and tested locally
+
+## Deployment Steps
+
+<Steps>
+  <Step title="Connect Your Repository">
+    1. Log in to your [Vercel Dashboard](https://vercel.com/dashboard)
+    2. Click "Add New" and select "Project"
+    3. Import your Git repository containing the portfolio
+    4. Vercel will automatically detect it as a Vite project
+  </Step>
+
+  <Step title="Configure Build Settings">
+    Vercel should auto-detect these settings, but verify:
+
+    - **Framework Preset**: Vite
+    - **Build Command**: `npm run build`
+    - **Output Directory**: `dist`
+    - **Install Command**: `npm install`
+
+    These match the configuration in your `package.json`.
+  </Step>
+
+  <Step title="Add Environment Variables (if needed)">
+    If your portfolio uses environment variables:
+
+    1. Navigate to "Environment Variables" section
+    2. Add any required variables (e.g., API keys)
+    3. Set variables for Production, Preview, and Development environments as needed
+  </Step>
+
+  <Step title="Deploy">
+    Click "Deploy" and Vercel will:
+
+    1. Install dependencies
+    2. Run the build command (`vite build`)
+    3. Deploy the `dist` folder to a global CDN
+    4. Provide you with a production URL
+
+    Your site will be live at: `https://jewoolafavour.vercel.app/`
+  </Step>
+</Steps>
+
+## Vercel Configuration
+
+The portfolio includes a `vercel.json` file for custom routing configuration:
+
+```json
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
+  ]
+}
+```
+
+### What This Does
+
+This configuration enables **client-side routing** for React Router. It ensures that:
+
+- All routes are handled by the React application
+- Direct URL access to routes like `/projects` or `/about` works correctly
+- Browser refresh on any route doesn't result in a 404 error
+- The SPA (Single Page Application) architecture functions properly
+
+## Automatic Deployments
+
+Once connected, Vercel automatically:
+
+- **Production Deployments**: Deploy every push to your main/master branch
+- **Preview Deployments**: Create unique URLs for pull requests and branches
+- **Instant Rollbacks**: Revert to previous deployments with one click
+
+## Custom Domain Setup
+
+<Steps>
+  <Step title="Add Your Domain">
+    1. Go to Project Settings > Domains
+    2. Enter your custom domain
+    3. Click "Add"
+  </Step>
+
+  <Step title="Configure DNS">
+    Update your domain's DNS records with the values provided by Vercel:
+
+    - **A Record**: Point to Vercel's IP address
+    - **CNAME Record**: For www subdomain (optional)
+
+    DNS propagation can take up to 48 hours.
+  </Step>
+
+  <Step title="Enable HTTPS">
+    Vercel automatically provisions SSL certificates for your custom domain.
+  </Step>
+</Steps>
+
+## Performance Optimization
+
+Vercel provides built-in optimizations:
+
+- **Edge Network**: Content served from 100+ global locations
+- **Automatic Caching**: Static assets cached at the edge
+- **Image Optimization**: Automatic WebP/AVIF conversion (if using Vercel Image)
+- **Compression**: Brotli and Gzip compression enabled by default
+
+## Monitoring and Analytics
+
+Access deployment insights:
+
+- **Real-time Logs**: View build and function logs
+- **Web Analytics**: Track visitors without performance impact
+- **Speed Insights**: Monitor Core Web Vitals
+- **Deployment History**: View and rollback to previous versions
+
+## Troubleshooting
+
+### Build Failures
+
+If deployment fails:
+
+1. Check the build logs in Vercel dashboard
+2. Verify the build works locally: `npm run build`
+3. Ensure all dependencies are in `package.json`
+4. Check Node.js version compatibility
+
+### 404 Errors on Routes
+
+If routes don't work:
+
+1. Verify `vercel.json` is in the project root
+2. Ensure the rewrite rule is correctly configured
+3. Redeploy after adding the configuration
+
+### Environment Variables Not Working
+
+Remember to prefix client-side variables with `VITE_`:
+
+```bash
+VITE_API_KEY=your-key-here
+```
+
+Access them in code with `import.meta.env.VITE_API_KEY`.
+
+## Additional Resources
+
+- [Vercel Documentation](https://vercel.com/docs)
+- [Vite Deployment Guide](https://vitejs.dev/guide/static-deploy.html)
+- [Custom Domains on Vercel](https://vercel.com/docs/concepts/projects/domains)

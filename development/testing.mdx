@@ -1,0 +1,409 @@
+---
+title: Testing
+description: Testing setup, running tests, and writing test cases with Vitest
+---
+
+The Favour Portfolio uses Vitest for unit testing React components. This page covers the testing setup, how to run tests, and examples from the test suite.
+
+## Testing Stack
+
+The project uses the following testing tools:
+
+- **Vitest 4.0.17** - Fast unit test framework (Vite-native)
+- **@testing-library/react 16.3.1** - React component testing utilities
+- **@testing-library/jest-dom 6.9.1** - Custom DOM matchers
+- **@testing-library/user-event 14.6.1** - User interaction simulation
+- **jsdom 27.4.0** - DOM implementation for Node.js
+
+## Test Configuration
+
+Tests are configured in **`vitest.config.ts`**:
+
+```ts
+/// <reference types="vitest" />
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+  test: {
+    globals: true,              // Enable global test APIs
+    environment: "jsdom",        // Use jsdom for DOM simulation
+    setupFiles: "./src/test/setup.ts",  // Setup file
+    css: true,                  // Enable CSS processing
+  },
+});
+```
+
+### Test Setup File
+
+**`src/test/setup.ts`** - Imports testing-library matchers:
+
+```ts
+import "@testing-library/jest-dom";
+```
+
+This enables matchers like:
+- `toBeInTheDocument()`
+- `toHaveAttribute()`
+- `toHaveTextContent()`
+
+## Running Tests
+
+The project includes several npm scripts for testing:
+
+```json
+{
+  "scripts": {
+    "test": "vitest",                    // Run tests in watch mode
+    "test:run": "vitest run",            // Run tests once
+    "test:coverage": "vitest run --coverage"  // Run with coverage
+  }
+}
+```
+
+### Watch Mode (Development)
+
+```bash
+npm test
+```
+
+Runs tests in watch mode. Tests re-run automatically when files change.
+
+### Single Run (CI/CD)
+
+```bash
+npm run test:run
+```
+
+Runs all tests once and exits. Useful for continuous integration.
+
+### Coverage Report
+
+```bash
+npm run test:coverage
+```
+
+Generates a test coverage report showing which parts of the code are tested.
+
+## Test Structure
+
+Tests are organized in **`src/test/`** mirroring the source structure:
+
+```
+src/test/
+├── components/
+│   ├── About.test.tsx
+│   ├── ArchivePage.test.tsx
+│   ├── Experience.test.tsx
+│   ├── Navigation.test.tsx
+│   └── Projects.test.tsx
+└── setup.ts
+```
+
+## Test Examples
+
+### Basic Component Test
+
+**`src/test/components/About.test.tsx`** - Testing the About section:
+
+```tsx
+import { describe, it, expect } from "vitest";
+import { render, screen } from "@testing-library/react";
+import About from "../../components/sections/About";
+
+describe("About Component", () => {
+  it("renders the about section", () => {
+    render(<About />);
+
+    expect(screen.getByText(/Hi! I'm Favour/i)).toBeInTheDocument();
+  });
+
+  it("displays the Ennovate Lab link", () => {
+    render(<About />);
+
+    const ennovateLink = screen.getByRole("link", { name: /Ennovate Lab/i });
+    expect(ennovateLink).toBeInTheDocument();
+    expect(ennovateLink).toHaveAttribute(
+      "href",
+      "https://www.ennovatelab.com/",
+    );
+  });
+
+  it("renders all skills", () => {
+    render(<About />);
+
+    expect(screen.getByText("React Native")).toBeInTheDocument();
+    expect(screen.getByText("TypeScript")).toBeInTheDocument();
+    expect(screen.getByText("Node.js")).toBeInTheDocument();
+    expect(screen.getByText("PostgreSQL")).toBeInTheDocument();
+    expect(screen.getByText("Docker")).toBeInTheDocument();
+  });
+
+  it("has the correct section id for navigation", () => {
+    render(<About />);
+
+    const section = document.getElementById("about");
+    expect(section).toBeInTheDocument();
+  });
+});
+```
+
+### Testing with React Router
+
+**`src/test/components/ArchivePage.test.tsx`** - Testing routed components:
+
+```tsx
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { BrowserRouter } from "react-router-dom";
+import ArchivePage from "../../screen/ArchivePage";
+
+// Mock useNavigate
+const mockNavigate = vi.fn();
+vi.mock("react-router-dom", async () => {
+  const actual = await vi.importActual("react-router-dom");
+  return {
+    ...actual,
+    useNavigate: () => mockNavigate,
+  };
+});
+
+// Helper to render with router context
+const renderWithRouter = (component: React.ReactElement) => {
+  return render(<BrowserRouter>{component}</BrowserRouter>);
+};
+
+describe("ArchivePage Component", () => {
+  beforeEach(() => {
+    mockNavigate.mockClear();
+  });
+
+  it("renders the page title", () => {
+    renderWithRouter(<ArchivePage />);
+
+    expect(screen.getByText("All Projects")).toBeInTheDocument();
+  });
+
+  it("renders the back to home link", () => {
+    renderWithRouter(<ArchivePage />);
+
+    expect(screen.getByText("Jewoola Favour")).toBeInTheDocument();
+  });
+
+  it("renders table headers", () => {
+    renderWithRouter(<ArchivePage />);
+
+    expect(screen.getByText("Year")).toBeInTheDocument();
+    expect(screen.getByText("Project")).toBeInTheDocument();
+    expect(screen.getByText("Made at")).toBeInTheDocument();
+    expect(screen.getByText("Built with")).toBeInTheDocument();
+    expect(screen.getByText("Link")).toBeInTheDocument();
+  });
+
+  it("displays HonourWorld project in archive", () => {
+    renderWithRouter(<ArchivePage />);
+
+    const honourWorldElements = screen.getAllByText("HonourWorld");
+    expect(honourWorldElements.length).toBeGreaterThan(0);
+  });
+});
+```
+
+### Testing Links and Attributes
+
+**`src/test/components/Navigation.test.tsx`** - Testing navigation links:
+
+```tsx
+import { describe, it, expect } from "vitest";
+import { render, screen } from "@testing-library/react";
+import Navigation from "../../components/Navigation";
+
+describe("Navigation Component", () => {
+  it("renders the name and title", () => {
+    render(<Navigation />);
+
+    expect(screen.getByText("Jewoola Favour")).toBeInTheDocument();
+    expect(
+      screen.getByText("Full-Stack Software Developer"),
+    ).toBeInTheDocument();
+  });
+
+  it("renders GitHub social link", () => {
+    render(<Navigation />);
+
+    const githubLink = screen.getByRole("link", { name: /GitHub/i });
+    expect(githubLink).toBeInTheDocument();
+    expect(githubLink).toHaveAttribute(
+      "href",
+      "https://github.com/JEWOOLAFAVOUR",
+    );
+    expect(githubLink).toHaveAttribute("target", "_blank");
+  });
+
+  it("has navigation links with correct href attributes", () => {
+    render(<Navigation />);
+
+    const aboutLink = screen.getByText("ABOUT").closest("a");
+    const experienceLink = screen.getByText("EXPERIENCE").closest("a");
+    const projectsLink = screen.getByText("PROJECTS").closest("a");
+
+    expect(aboutLink).toHaveAttribute("href", "#about");
+    expect(experienceLink).toHaveAttribute("href", "#experience");
+    expect(projectsLink).toHaveAttribute("href", "#projects");
+  });
+
+  it("renders all social links", () => {
+    render(<Navigation />);
+
+    const socialLinks = screen
+      .getAllByRole("link")
+      .filter((link) => link.getAttribute("target") === "_blank");
+    expect(socialLinks.length).toBe(5);
+  });
+});
+```
+
+## Common Testing Patterns
+
+### Querying Elements
+
+```tsx
+// By text (case-insensitive regex)
+screen.getByText(/Hi! I'm Favour/i)
+
+// By role and accessible name
+screen.getByRole("link", { name: /GitHub/i })
+
+// By test ID (add data-testid="..." to element)
+screen.getByTestId("hero-section")
+
+// Get multiple elements
+screen.getAllByText("React Native")
+```
+
+### Assertions
+
+```tsx
+// Element exists in document
+expect(element).toBeInTheDocument();
+
+// Element has attribute
+expect(link).toHaveAttribute("href", "/archive");
+
+// Element has text content
+expect(element).toHaveTextContent("Full-Stack Developer");
+
+// Count elements
+expect(elements.length).toBeGreaterThan(0);
+```
+
+### Mocking with Vitest
+
+```tsx
+import { vi } from "vitest";
+
+// Mock a module
+const mockNavigate = vi.fn();
+vi.mock("react-router-dom", async () => {
+  const actual = await vi.importActual("react-router-dom");
+  return {
+    ...actual,
+    useNavigate: () => mockNavigate,
+  };
+});
+
+// Clear mocks between tests
+beforeEach(() => {
+  mockNavigate.mockClear();
+});
+```
+
+## Writing New Tests
+
+### Test File Template
+
+Create a new test file following this pattern:
+
+```tsx
+import { describe, it, expect } from "vitest";
+import { render, screen } from "@testing-library/react";
+import YourComponent from "../../components/YourComponent";
+
+describe("YourComponent", () => {
+  it("renders correctly", () => {
+    render(<YourComponent />);
+    
+    expect(screen.getByText("Expected Text")).toBeInTheDocument();
+  });
+});
+```
+
+### Testing Checklist
+
+For each component, consider testing:
+
+- ✅ Component renders without crashing
+- ✅ Key text content is displayed
+- ✅ Links have correct `href` attributes
+- ✅ External links have `target="_blank"`
+- ✅ Section IDs exist for hash navigation
+- ✅ Interactive elements respond to events
+- ✅ Component handles different props/states
+
+## Test Coverage
+
+View coverage reports to identify untested code:
+
+```bash
+npm run test:coverage
+```
+
+Coverage reports show:
+- **Statements** - Percentage of code statements executed
+- **Branches** - Percentage of conditional branches tested
+- **Functions** - Percentage of functions called
+- **Lines** - Percentage of code lines executed
+
+## Best Practices
+
+1. **Test User Behavior** - Test what users see and do, not implementation details
+2. **Use Semantic Queries** - Prefer `getByRole` and `getByText` over test IDs
+3. **Keep Tests Simple** - One assertion per test when possible
+4. **Mock External Dependencies** - Mock routing, API calls, etc.
+5. **Clean Up** - Use `beforeEach` to reset mocks and state
+6. **Mirror Structure** - Keep test files in `src/test/` matching `src/` structure
+
+## Debugging Tests
+
+### Print Rendered Output
+
+```tsx
+import { screen } from "@testing-library/react";
+
+// Print entire DOM
+screen.debug();
+
+// Print specific element
+screen.debug(screen.getByText("Hello"));
+```
+
+### Run Single Test File
+
+```bash
+npm test -- Navigation.test.tsx
+```
+
+### Run Single Test
+
+```tsx
+it.only("renders the about section", () => {
+  // This test will run alone
+});
+```
+
+## Next Steps
+
+- Review [Project Structure](/development/project-structure) to understand test file locations
+- Explore [Routing](/development/routing) to learn how to test routed components
+- Check out the [Vitest documentation](https://vitest.dev/) for advanced features

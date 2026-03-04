@@ -1,0 +1,427 @@
+---
+title: 'Adding Projects'
+description: 'Learn how to add and manage your portfolio projects with examples and best practices'
+---
+
+## Overview
+
+Projects are the centerpiece of your portfolio. This guide covers:
+
+- Understanding the Project data structure
+- Adding new projects
+- Managing project images
+- Project platforms (web/mobile)
+- Featured vs. archived projects
+
+## Project Data Structure
+
+Projects are defined in `src/components/sections/Projects.tsx` using the `Project` interface.
+
+### Project Interface
+
+From `src/types/index.ts`:
+
+```tsx title="src/types/index.ts"
+export interface Project {
+  title: string;              // Project name
+  description: string;        // Brief description
+  url: string;                // Link to live project or repo
+  image: string;              // Screenshot path
+  skills: string[];           // Technologies used
+  stars: number | null;       // GitHub stars (optional)
+  featured: boolean;          // Show on main page
+  platform: "web" | "mobile"; // Project type
+}
+```
+
+### Example Project Entry
+
+Here's a real example from the portfolio:
+
+```tsx title="src/components/sections/Projects.tsx"
+{
+  title: "Oreno",
+  description:
+    "Your daily standup companion. Track progress, manage tasks, and walk into every meeting prepared. Features real-time collaboration and smart auto-linking of completed tasks to standup reports.",
+  url: "https://oreno.vercel.app/",
+  image: "/oreno_screenshot.app.jpeg",
+  skills: [
+    "Next.js",
+    "Redis",
+    "Pusher",
+    "PostgreSQL",
+    "Prisma",
+    "Tailwind CSS",
+    "WebSocket",
+    "OAuth 2.0",
+    "Zustand"
+  ],
+  stars: null,
+  featured: true,
+  platform: "web",
+}
+```
+
+## Adding a New Project
+
+<Steps>
+  <Step title="Open Projects Component">
+    Navigate to `src/components/sections/Projects.tsx` and locate the `projects` array:
+
+    ```tsx
+    const projects: Project[] = [
+      // Existing projects...
+    ];
+    ```
+  </Step>
+
+  <Step title="Add Your Project Object">
+    Add a new project object to the array:
+
+    ```tsx
+    const projects: Project[] = [
+      // Add your new project at the top for highest priority
+      {
+        title: "Your Project Name",
+        description: "A clear, concise description of what your project does and its key features. Keep it under 2-3 sentences.",
+        url: "https://yourproject.com",
+        image: "/your-project-screenshot.png",
+        skills: ["React", "TypeScript", "Node.js", "PostgreSQL"],
+        stars: null, // or a number if it's a GitHub project
+        featured: true,
+        platform: "web", // or "mobile"
+      },
+      // ... existing projects
+    ];
+    ```
+  </Step>
+
+  <Step title="Add Project Screenshot">
+    Place your project screenshot in the `public` folder:
+
+    ```bash
+    public/
+      your-project-screenshot.png
+    ```
+
+    Then reference it in the `image` field:
+
+    ```tsx
+    image: "/your-project-screenshot.png",
+    ```
+  </Step>
+</Steps>
+
+<Note>
+  Projects are displayed in the order they appear in the array. Put your most impressive or recent projects at the top.
+</Note>
+
+## Project Properties Explained
+
+### title
+
+The name of your project. Keep it concise:
+
+```tsx
+title: "TaskMaster Pro"
+```
+
+### description
+
+A brief description (2-3 sentences) highlighting:
+- What the project does
+- Key features
+- Impact or results
+
+```tsx
+description: "A productivity app that helps teams manage tasks with real-time collaboration. Features include drag-and-drop boards, automated workflows, and performance analytics. Used by 500+ teams worldwide."
+```
+
+### url
+
+Link to the live project, demo, or GitHub repository:
+
+```tsx
+// Live website
+url: "https://yourproject.com"
+
+// GitHub repo
+url: "https://github.com/yourusername/project"
+
+// App store
+url: "https://play.google.com/store/apps/details?id=com.yourapp"
+```
+
+### image
+
+Path to the project screenshot (stored in `public` folder):
+
+```tsx
+image: "/project-screenshot.png"
+```
+
+**Image Best Practices:**
+- Use PNG or JPG format
+- Recommended size: 800x600px or 16:9 aspect ratio
+- Optimize images to keep file size under 500KB
+- Show the most interesting/attractive view of your project
+
+### skills
+
+Array of technologies, frameworks, and tools used:
+
+```tsx
+skills: [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "PostgreSQL",
+  "Prisma",
+  "AWS S3",
+  "Stripe"
+]
+```
+
+<Warning>
+  List 4-9 key technologies. Too many skills can look cluttered; too few might not showcase your full stack.
+</Warning>
+
+### stars
+
+GitHub star count (optional):
+
+```tsx
+stars: 152  // If you want to show GitHub stars
+stars: null // If not applicable
+```
+
+### featured
+
+Whether to show on the main projects page:
+
+```tsx
+featured: true  // Shows on homepage
+featured: false // Only shows in archive
+```
+
+### platform
+
+Indicates if it's a web or mobile project:
+
+```tsx
+platform: "web"    // For websites/web apps
+platform: "mobile" // For iOS/Android apps
+```
+
+This adds a platform badge (Monitor icon for web, Smartphone icon for mobile).
+
+## Real-World Examples
+
+### Web Application
+
+```tsx
+{
+  title: "StudyPady",
+  description: "An educational platform that provides students with free CBT practice, past questions, and performance tracking tools. Helping over 1000+ students access quality education resources.",
+  url: "https://www.studypady.com.ng/",
+  image: "/studypady_screenshot.png",
+  skills: ["React", "Shadcn", "Tailwind CSS", "Vercel"],
+  stars: null,
+  featured: true,
+  platform: "web",
+}
+```
+
+### Mobile Application
+
+```tsx
+{
+  title: "HonourWorld",
+  description: "A client project at Cephas ICT Hub offering VTU services with 10k+ downloads on the Play Store.",
+  url: "https://play.google.com/store/apps/details?id=com.ng.honourworld",
+  image: "/honour_world_screenshot.png",
+  skills: ["React Native", "TanStack", "Redux", "API Integration"],
+  stars: null,
+  featured: true,
+  platform: "mobile",
+}
+```
+
+### Open Source Project with Stars
+
+```tsx
+{
+  title: "DevTools CLI",
+  description: "A command-line tool for developers to automate common tasks. Features include project scaffolding, code generation, and deployment automation.",
+  url: "https://github.com/yourusername/devtools-cli",
+  image: "/devtools-screenshot.png",
+  skills: ["Node.js", "TypeScript", "Commander.js", "Chalk"],
+  stars: 342,
+  featured: true,
+  platform: "web",
+}
+```
+
+## Managing Project Images
+
+### Adding Images
+
+<Steps>
+  <Step title="Prepare Your Screenshot">
+    - Take a high-quality screenshot of your project
+    - Crop to show the most interesting features
+    - Optimize the image (use tools like TinyPNG or Squoosh)
+  </Step>
+
+  <Step title="Add to Public Folder">
+    Place the image in the `public` folder:
+
+    ```
+    public/
+      oreno_screenshot.app.jpeg
+      studypady_screenshot.png
+      your-new-project.png  ← Add here
+    ```
+  </Step>
+
+  <Step title="Reference in Project Object">
+    Use the filename with a leading slash:
+
+    ```tsx
+    image: "/your-new-project.png"
+    ```
+  </Step>
+</Steps>
+
+### Image Tips
+
+- **Format**: Use PNG for screenshots with text, JPEG for photos
+- **Aspect Ratio**: The component uses `aspect-video` (16:9) styling
+- **Size**: Keep under 500KB for fast loading
+- **Alt Text**: The `title` property is automatically used for accessibility
+
+## Removing Projects
+
+To remove a project, simply delete its object from the array or comment it out:
+
+```tsx
+const projects: Project[] = [
+  {
+    title: "Keep This Project",
+    // ...
+  },
+  // {
+  //   title: "Temporarily Hidden Project",
+  //   // ...
+  // },
+  // Completely removed project is just deleted
+];
+```
+
+## Archive Projects
+
+For older or less significant projects, set `featured: false`. These will only appear in the archive page:
+
+```tsx
+{
+  title: "Old Project",
+  description: "An earlier project from my learning journey.",
+  url: "https://oldproject.com",
+  image: "/old-project.png",
+  skills: ["HTML", "CSS", "JavaScript"],
+  stars: null,
+  featured: false, // Won't show on main page
+  platform: "web",
+}
+```
+
+## Full Example: Adding a New Project
+
+Here's a complete example of adding a new e-commerce project:
+
+```tsx title="src/components/sections/Projects.tsx"
+const projects: Project[] = [
+  // New project added at the top
+  {
+    title: "ShopHub",
+    description: "A modern e-commerce platform with real-time inventory management, secure payments via Stripe, and an admin dashboard. Processes over 1000 orders per month with 99.9% uptime.",
+    url: "https://shophub-demo.vercel.app",
+    image: "/shophub-screenshot.png",
+    skills: [
+      "Next.js 14",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Stripe",
+      "Tailwind CSS",
+      "NextAuth.js",
+      "Vercel"
+    ],
+    stars: null,
+    featured: true,
+    platform: "web",
+  },
+  // ... existing projects
+];
+```
+
+## TypeScript Type Safety
+
+The `Project` interface ensures type safety. If you miss a required field, TypeScript will show an error:
+
+```tsx
+// ❌ Error: Missing required properties
+{
+  title: "Incomplete Project",
+  description: "Missing other fields",
+  // TypeScript error: url, image, skills, etc. are required
+}
+
+// ✅ Correct: All required fields present
+{
+  title: "Complete Project",
+  description: "All fields included",
+  url: "https://project.com",
+  image: "/screenshot.png",
+  skills: ["React"],
+  stars: null,
+  featured: true,
+  platform: "web",
+}
+```
+
+## Best Practices
+
+1. **Quality over quantity** - Show 5-7 best projects rather than 20 mediocre ones
+2. **Recent work first** - Order projects by recency or importance
+3. **Clear descriptions** - Focus on impact and results, not just features
+4. **Relevant skills** - List technologies that are in demand or showcase your expertise
+5. **Working links** - Ensure all URLs are live and functional
+6. **Optimize images** - Keep file sizes small for fast page loads
+7. **Update regularly** - Replace older projects as you complete new ones
+
+## Common Issues
+
+### Image Not Displaying
+
+- Verify the file exists in the `public` folder
+- Check the filename matches exactly (case-sensitive)
+- Ensure the path starts with `/`
+
+### TypeScript Errors
+
+- Make sure all required fields are present
+- Check that `platform` is either `"web"` or `"mobile"`
+- Verify `skills` is an array of strings
+- Ensure `stars` is either a number or `null`
+
+### Project Not Showing
+
+- Check `featured: true` if you want it on the main page
+- Verify the project object is inside the `projects` array
+- Ensure there are no syntax errors (missing commas, brackets)
+
+<Note>
+  After adding projects, test your portfolio on different screen sizes to ensure images and descriptions display correctly.
+</Note>

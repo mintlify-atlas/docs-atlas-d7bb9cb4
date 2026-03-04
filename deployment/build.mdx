@@ -1,0 +1,343 @@
+---
+title: Building for Production
+description: Learn how to build and optimize your Favour Portfolio for production deployment
+---
+
+This guide covers the production build process for the Favour Portfolio, including build commands, output structure, and optimization strategies.
+
+## Build Command
+
+The portfolio uses Vite's build system. To create a production build:
+
+```bash
+npm run build
+```
+
+This executes the `vite build` command defined in `package.json`:
+
+```json
+{
+  "scripts": {
+    "build": "vite build"
+  }
+}
+```
+
+## Build Process
+
+<Steps>
+  <Step title="Install Dependencies">
+    Ensure all dependencies are installed:
+
+    ```bash
+    npm install
+    ```
+
+    This installs packages from `package.json` including React, React Router, Lucide Icons, and Tailwind CSS.
+  </Step>
+
+  <Step title="Run Build">
+    Execute the build command:
+
+    ```bash
+    npm run build
+    ```
+
+    Vite will:
+    - Bundle and minify JavaScript using Rollup
+    - Process and optimize CSS (Tailwind purging)
+    - Optimize assets and images
+    - Generate source maps (if configured)
+    - Output to the `dist` directory
+  </Step>
+
+  <Step title="Preview Build Locally">
+    Test the production build before deploying:
+
+    ```bash
+    npm run preview
+    ```
+
+    This serves the `dist` folder at `http://localhost:4173` (or next available port).
+  </Step>
+</Steps>
+
+## Build Output
+
+After building, the `dist` folder contains:
+
+```
+dist/
+├── assets/
+│   ├── index-[hash].js      # Bundled JavaScript
+│   ├── index-[hash].css     # Compiled & purged CSS
+│   └── [images]-[hash].ext  # Optimized images
+├── index.html               # Entry HTML file
+└── vite.svg                 # Favicon (if present)
+```
+
+### Key Features
+
+- **Hash-based Filenames**: Cache busting for assets
+- **Code Splitting**: Automatic chunking for better performance
+- **Tree Shaking**: Removes unused code from final bundle
+- **Minification**: Compressed JavaScript and CSS
+
+## Build Configuration
+
+The build is configured in `vite.config.js`:
+
+```javascript
+import path from "path"
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+})
+```
+
+### Configuration Highlights
+
+- **React Plugin**: Fast Refresh and JSX transformation
+- **Path Alias**: `@` resolves to `./src` for cleaner imports
+- **Default Output**: `dist` directory (Vite default)
+
+## Optimization Tips
+
+### 1. Analyze Bundle Size
+
+Install and use the rollup plugin visualizer:
+
+```bash
+npm install --save-dev rollup-plugin-visualizer
+```
+
+Update `vite.config.js`:
+
+```javascript
+import { visualizer } from 'rollup-plugin-visualizer'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    visualizer({ open: true })
+  ]
+})
+```
+
+### 2. Lazy Load Routes
+
+Use React Router's lazy loading for better code splitting:
+
+```javascript
+import { lazy, Suspense } from 'react'
+
+const Projects = lazy(() => import('./pages/Projects'))
+
+// In your routes
+<Suspense fallback={<Loading />}>
+  <Projects />
+</Suspense>
+```
+
+### 3. Optimize Images
+
+- Use modern formats (WebP, AVIF)
+- Compress images before importing
+- Consider lazy loading images below the fold
+- Use appropriate image sizes
+
+### 4. Tailwind CSS Optimization
+
+Tailwind automatically purges unused styles in production. Ensure your `tailwind.config.js` has correct content paths:
+
+```javascript
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  // ... rest of config
+}
+```
+
+### 5. Enable Compression
+
+Most hosting platforms (Vercel, Netlify) enable compression automatically. For manual deployment, use:
+
+```bash
+npm install --save-dev vite-plugin-compression
+```
+
+```javascript
+import viteCompression from 'vite-plugin-compression'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    viteCompression()
+  ]
+})
+```
+
+## Build Scripts Reference
+
+All available build-related scripts from `package.json`:
+
+```json
+{
+  "scripts": {
+    "dev": "vite",                          // Development server
+    "build": "vite build",                  // Production build
+    "preview": "vite preview",              // Preview production build
+    "lint": "eslint .",                     // Lint code
+    "test": "vitest",                       // Run tests in watch mode
+    "test:run": "vitest run",               // Run tests once
+    "test:coverage": "vitest run --coverage" // Generate coverage report
+  }
+}
+```
+
+## Testing Before Deployment
+
+Always test before deploying:
+
+<Steps>
+  <Step title="Run Linter">
+    Check for code quality issues:
+
+    ```bash
+    npm run lint
+    ```
+  </Step>
+
+  <Step title="Run Tests">
+    Execute the test suite:
+
+    ```bash
+    npm run test:run
+    ```
+  </Step>
+
+  <Step title="Build and Preview">
+    Create production build and test:
+
+    ```bash
+    npm run build && npm run preview
+    ```
+  </Step>
+</Steps>
+
+## Deployment on Other Platforms
+
+### Netlify
+
+<Steps>
+  <Step title="Build Settings">
+    - **Build Command**: `npm run build`
+    - **Publish Directory**: `dist`
+    - **Node Version**: 18 or higher
+  </Step>
+
+  <Step title="Redirects Configuration">
+    Create `_redirects` file in `public` folder:
+
+    ```
+    /* /index.html 200
+    ```
+
+    This handles client-side routing.
+  </Step>
+</Steps>
+
+### GitHub Pages
+
+<Steps>
+  <Step title="Configure Base Path">
+    Update `vite.config.js` if deploying to a subdirectory:
+
+    ```javascript
+    export default defineConfig({
+      base: '/repo-name/',
+      // ... rest of config
+    })
+    ```
+  </Step>
+
+  <Step title="Deploy">
+    Use GitHub Actions or manual deployment:
+
+    ```bash
+    npm run build
+    cd dist
+    git init
+    git add -A
+    git commit -m 'deploy'
+    git push -f git@github.com:username/repo.git main:gh-pages
+    ```
+  </Step>
+</Steps>
+
+### Static File Server
+
+For any static hosting:
+
+1. Build the project: `npm run build`
+2. Upload the `dist` folder contents
+3. Configure server to route all requests to `index.html`
+
+## Troubleshooting
+
+### Build Fails
+
+**Issue**: Dependencies or TypeScript errors
+
+```bash
+# Clean install
+rm -rf node_modules package-lock.json
+npm install
+npm run build
+```
+
+### Large Bundle Size
+
+**Issue**: Build is too large
+
+- Analyze bundle with visualizer
+- Implement lazy loading
+- Check for duplicate dependencies
+- Remove unused imports
+
+### Assets Not Loading
+
+**Issue**: Images or fonts not found
+
+- Ensure assets are in `public` folder or imported
+- Check base path configuration
+- Verify relative paths in CSS
+
+## Performance Benchmarks
+
+Target metrics for production build:
+
+- **Bundle Size**: < 500KB (gzipped)
+- **First Contentful Paint**: < 1.5s
+- **Time to Interactive**: < 3.5s
+- **Lighthouse Score**: > 90
+
+Monitor these using Chrome DevTools or Lighthouse.
+
+## Next Steps
+
+After building successfully:
+
+1. Deploy to Vercel (see [Deploy to Vercel](/deployment/vercel))
+2. Set up custom domain
+3. Configure analytics
+4. Monitor performance metrics

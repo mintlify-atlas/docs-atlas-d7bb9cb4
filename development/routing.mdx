@@ -1,0 +1,248 @@
+---
+title: Routing
+description: Client-side routing configuration with React Router DOM
+---
+
+The Favour Portfolio uses React Router DOM v7 for client-side routing. This page explains how the routing system is configured and how to work with routes.
+
+## Routing Architecture
+
+All routing configuration is centralized in **`src/routes/index.tsx`**. The application uses `createBrowserRouter` for a modern, data-driven approach to routing.
+
+## Routes Component
+
+The main `Routes` component sets up the router and provides it to the application:
+
+```tsx
+// src/routes/index.tsx
+import {
+  createBrowserRouter,
+  RouterProvider,
+} from "react-router-dom";
+import App from "../App";
+import ArchivePage from "../screen/ArchivePage";
+
+const Routes = (): JSX.Element => {
+  const pageRoutes = [
+    {
+      path: "/",
+      element: <RouteWrapper Component={RootRouteHandler} />,
+    },
+    {
+      path: "/archive",
+      element: <RouteWrapper Component={ArchivePage} />,
+    },
+  ];
+
+  const router = createBrowserRouter([...pageRoutes]);
+
+  return <RouterProvider router={router} />;
+};
+
+export default Routes;
+```
+
+## Current Routes
+
+The application has two routes:
+
+| Path | Component | Description |
+|------|-----------|-------------|
+| `/` | `App.tsx` | Home page with all sections (About, Experience, Projects) |
+| `/archive` | `ArchivePage.tsx` | Full archive page with all projects in a table view |
+
+## Route Wrapper
+
+Each route is wrapped with a `RouteWrapper` component that handles common functionality:
+
+```tsx
+// src/routes/index.tsx
+interface RouteWrapperProps {
+  Component: ComponentType;
+}
+
+const RouteWrapper = ({ Component }: RouteWrapperProps): JSX.Element => (
+  <>
+    <ScrollToTop />
+    <Component />
+  </>
+);
+```
+
+The wrapper includes:
+- `ScrollToTop` - Automatically scrolls to the top on route changes
+- Component rendering
+
+## Scroll to Top
+
+The `ScrollToTop` component ensures the page scrolls to the top when navigating:
+
+```tsx
+// src/routes/index.tsx
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+
+const ScrollToTop = (): null => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
+```
+
+## Root Route Handler
+
+The home route uses a `RootRouteHandler` that renders the `App` component:
+
+```tsx
+// src/routes/index.tsx
+const RootRouteHandler = (): JSX.Element => {
+  return <App />;
+};
+```
+
+## Navigation Between Routes
+
+### Using Link Component
+
+For internal navigation, use the `Link` component from react-router-dom:
+
+```tsx
+import { Link } from "react-router-dom";
+
+// Example from ArchivePage.tsx
+<Link
+  to="/"
+  className="group mb-2 inline-flex items-center font-semibold leading-tight text-teal"
+>
+  <ArrowLeft className="mr-1 h-4 w-4 transition-transform group-hover:-translate-x-2" />
+  Jewoola Favour
+</Link>
+```
+
+### Hash Navigation (Same Page)
+
+For navigation within the same page (like the home page sections), use hash anchors:
+
+```tsx
+// Example from Navigation.tsx
+<a
+  href="#about"
+  className="group flex items-center py-3"
+>
+  <span>ABOUT</span>
+</a>
+```
+
+Corresponding section:
+
+```tsx
+// Example from About.tsx
+<section
+  id="about"
+  className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
+>
+  {/* Content */}
+</section>
+```
+
+## Archive Page
+
+The Archive page (`/archive`) is a standalone route that displays all projects in a table format:
+
+```tsx
+// src/screen/ArchivePage.tsx
+export default function ArchivePage(): JSX.Element {
+  const allProjects: ArchiveProject[] = [
+    // Project data...
+  ];
+
+  return (
+    <div className="relative min-h-screen bg-navy">
+      {/* Page content */}
+      <table className="mt-12 w-full border-collapse text-left">
+        {/* Table with all projects */}
+      </table>
+    </div>
+  );
+}
+```
+
+Key features:
+- Back link to home page using `<Link to="/">`
+- Comprehensive table with Year, Project, Made at, Built with, Platform, and Link columns
+- Responsive design with different layouts for mobile/desktop
+- Platform icons (Monitor for web, Smartphone for mobile)
+
+## Adding New Routes
+
+To add a new route:
+
+1. Create your page component (e.g., in `src/screen/`)
+2. Add the route to the `pageRoutes` array in `src/routes/index.tsx`:
+
+```tsx
+const pageRoutes = [
+  {
+    path: "/",
+    element: <RouteWrapper Component={RootRouteHandler} />,
+  },
+  {
+    path: "/archive",
+    element: <RouteWrapper Component={ArchivePage} />,
+  },
+  // New route:
+  {
+    path: "/contact",
+    element: <RouteWrapper Component={ContactPage} />,
+  },
+];
+```
+
+3. Import the component at the top of the file:
+
+```tsx
+import ContactPage from "../screen/ContactPage";
+```
+
+## Router Configuration
+
+The router is configured with `createBrowserRouter`, which provides:
+- Modern data APIs
+- Better error handling
+- Improved nested routing support
+- Built-in loading states
+
+## Entry Point Integration
+
+The `Routes` component is rendered at the application entry point:
+
+```tsx
+// src/main.tsx
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import Routes from "./routes";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <Routes />
+  </StrictMode>,
+);
+```
+
+## Best Practices
+
+1. **Centralized Configuration** - Keep all routes in `src/routes/index.tsx`
+2. **Use Link for Internal Navigation** - Always use `<Link>` for internal routes
+3. **Hash Anchors for Sections** - Use hash anchors (`#section`) for same-page navigation
+4. **Scroll Management** - `ScrollToTop` handles scroll position on route changes
+5. **Type Safety** - Define route component props with TypeScript interfaces
+
+## Next Steps
+
+- Review the [Project Structure](/development/project-structure) for component organization
+- Learn about [Testing](/development/testing) routes and navigation

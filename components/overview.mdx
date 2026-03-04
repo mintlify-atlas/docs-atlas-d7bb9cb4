@@ -1,0 +1,160 @@
+---
+title: Component Architecture Overview
+description: Understanding the component structure and architecture of the Favour Portfolio website
+icon: 'boxes'
+---
+
+## Architecture Overview
+
+The Favour Portfolio is built with a clean, modular React + TypeScript architecture that emphasizes component reusability and maintainability. The application follows a single-page layout pattern with smooth scrolling between sections.
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── Navigation.tsx          # Sticky sidebar navigation
+│   └── sections/
+│       ├── About.tsx           # About section
+│       ├── Experience.tsx      # Experience timeline
+│       └── Projects.tsx        # Featured projects
+├── screen/
+│   └── ArchivePage.tsx        # Full project archive page
+├── types/
+│   └── index.ts               # TypeScript interfaces
+└── App.tsx                     # Main application component
+```
+
+## App.tsx Structure
+
+The main application component orchestrates the entire portfolio layout with a two-column design:
+
+```tsx
+import { useEffect, useState } from "react";
+import Navigation from "./components/Navigation";
+import About from "./components/sections/About";
+import Experience from "./components/sections/Experience";
+import Projects from "./components/sections/Projects";
+import type { MousePosition } from "./types";
+
+export default function App(): JSX.Element {
+  const [mousePosition, setMousePosition] = useState<MousePosition>({
+    x: 0,
+    y: 0,
+  });
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent): void => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  return (
+    <div className="relative min-h-screen bg-navy antialiased selection:bg-teal/30 selection:text-teal">
+      {/* Mouse follower gradient */}
+      <div
+        className="pointer-events-none fixed inset-0 z-30 transition duration-300"
+        style={{
+          background: `radial-gradient(600px at ${mousePosition.x}px ${mousePosition.y}px, rgba(29, 78, 216, 0.15), transparent 80%)`,
+        }}
+      />
+
+      <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-20 lg:px-10 lg:py-0">
+        <div className="lg:flex lg:justify-between lg:gap-4">
+          {/* Left Sidebar - Sticky Header */}
+          <Navigation />
+
+          {/* Right Content - Scrollable */}
+          <main id="content" className="pt-24 lg:w-1/2 lg:py-24">
+            <About />
+            <Experience />
+            <Projects />
+            {/* Footer */}
+          </main>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### Key Features
+
+<CardGroup cols={2}>
+  <Card title="Mouse Follower Effect" icon="mouse-pointer">
+    Tracks mouse position to create a dynamic radial gradient that follows the cursor, enhancing visual engagement.
+  </Card>
+  <Card title="Two-Column Layout" icon="columns">
+    Uses CSS Grid and Flexbox for a responsive layout with sticky navigation on desktop and stacked sections on mobile.
+  </Card>
+  <Card title="Type Safety" icon="shield-check">
+    Full TypeScript integration with defined interfaces for all data structures and props.
+  </Card>
+  <Card title="Smooth Scrolling" icon="arrow-down">
+    Implements scroll-based navigation with active section tracking and smooth transitions.
+  </Card>
+</CardGroup>
+
+## Component Communication
+
+The portfolio uses a simple, props-based architecture without global state management:
+
+1. **App.tsx** - Root component that manages mouse position state
+2. **Navigation** - Self-contained with its own active section tracking
+3. **Section Components** - Stateless components that render static or hardcoded data
+
+<Info>
+  Each section component manages its own data locally as constant arrays, making the portfolio easy to update without complex state management.
+</Info>
+
+## Styling Approach
+
+- **Tailwind CSS** for utility-first styling
+- **Custom color palette** with navy, slate, and teal theme
+- **Responsive design** with mobile-first approach
+- **Dark mode** as the primary design aesthetic
+
+## Type System
+
+All components use TypeScript interfaces defined in `/src/types/index.ts`:
+
+```typescript
+export interface MousePosition {
+  x: number;
+  y: number;
+}
+```
+
+See the [Sections Documentation](/components/sections) for detailed type definitions of Experience, Project, and other data structures.
+
+## Layout Patterns
+
+### Desktop (lg and above)
+- Sticky left sidebar with Navigation
+- Scrollable right content area
+- 50/50 split with gap between columns
+
+### Mobile and Tablet
+- Stacked vertical layout
+- Navigation at top (non-sticky)
+- All sections scroll naturally
+
+## Performance Considerations
+
+<Warning>
+  The mouse follower gradient effect uses inline styles and frequent state updates. Consider throttling for better performance on lower-end devices.
+</Warning>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Navigation Component" icon="compass" href="/components/navigation">
+    Deep dive into the Navigation component, including nav links, social links, and active section tracking.
+  </Card>
+  <Card title="Section Components" icon="table-rows" href="/components/sections">
+    Explore About, Experience, and Projects components with their props and data structures.
+  </Card>
+</CardGroup>

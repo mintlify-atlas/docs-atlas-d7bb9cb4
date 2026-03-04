@@ -1,0 +1,159 @@
+---
+title: Introduction
+description: A modern React + TypeScript personal portfolio website showcasing projects, skills, and experience with an elegant design and smooth user experience
+---
+
+## Overview
+
+Favour Portfolio is a modern, responsive personal portfolio website built with React, TypeScript, and Tailwind CSS. It features an elegant design inspired by Brittany Chiang's portfolio, with a unique mouse-following gradient effect and smooth scrolling navigation.
+
+The portfolio showcases professional experience, projects, and technical skills in an interactive single-page application with dedicated sections for About, Experience, and Projects.
+
+<Note>
+This portfolio is open source and available for forking with proper attribution. Please link back to the [original repository](https://github.com/JEWOOLAFAVOUR/favour-portfolio-v1) if you use this code.
+</Note>
+
+## Key features
+
+### Interactive UI design
+
+The portfolio features a sophisticated mouse-following gradient effect that creates an engaging visual experience:
+
+```tsx src/App.tsx
+const [mousePosition, setMousePosition] = useState<MousePosition>({
+  x: 0,
+  y: 0,
+});
+
+useEffect(() => {
+  const handleMouseMove = (e: MouseEvent): void => {
+    setMousePosition({ x: e.clientX, y: e.clientY });
+  };
+
+  window.addEventListener("mousemove", handleMouseMove);
+  return () => window.removeEventListener("mousemove", handleMouseMove);
+}, []);
+```
+
+### Responsive navigation
+
+Automatic section highlighting based on scroll position with smooth transitions:
+
+```tsx src/components/Navigation.tsx
+const navLinks: NavLink[] = [
+  { name: "ABOUT", href: "#about", id: "about" },
+  { name: "EXPERIENCE", href: "#experience", id: "experience" },
+  { name: "PROJECTS", href: "#projects", id: "projects" },
+  { name: "ARCHIVE", href: "#archive", id: "archive" },
+];
+```
+
+### Custom color scheme
+
+A carefully crafted navy and teal color palette defined in Tailwind CSS:
+
+```js tailwind.config.js
+colors: {
+  navy: "#0e172a",
+  "navy-light": "#112240",
+  slate: "#8892b0",
+  "slate-light": "#a8b2d1",
+  "slate-lightest": "#ccd6f6",
+  teal: "#64ffda",
+  white: "#e6f1ff",
+}
+```
+
+### Project showcase
+
+Display projects with platform indicators (web/mobile), technology tags, and project screenshots:
+
+- **Oreno** - Daily standup companion with real-time collaboration
+- **StudyPady** - Educational platform serving 2000+ students
+- **HonourWorld** - VTU services app with 10k+ downloads
+- **Skill Remit** - Freelancer-focused mobile app for Ghana and Nigeria
+- And more featured projects
+
+### Testing ready
+
+Built with testing in mind using Vitest and React Testing Library:
+
+```json package.json
+"scripts": {
+  "test": "vitest",
+  "test:run": "vitest run",
+  "test:coverage": "vitest run --coverage"
+}
+```
+
+## Technology stack
+
+<Tabs>
+  <Tab title="Frontend">
+    - **React 18.3.1** - UI library
+    - **TypeScript 5.9.3** - Type safety
+    - **Tailwind CSS 3.4.16** - Styling
+    - **Lucide React 0.468.0** - Icon library
+    - **React Router DOM 7.0.2** - Routing
+  </Tab>
+  <Tab title="Build Tools">
+    - **Vite 6.0.1** - Build tool and dev server
+    - **PostCSS 8.4.49** - CSS processing
+    - **Autoprefixer 10.4.20** - CSS vendor prefixes
+  </Tab>
+  <Tab title="Testing">
+    - **Vitest 4.0.17** - Unit testing framework
+    - **React Testing Library 16.3.1** - Component testing
+    - **jsdom 27.4.0** - DOM implementation
+  </Tab>
+  <Tab title="Code Quality">
+    - **ESLint 9.15.0** - Linting
+    - **TypeScript ESLint** - Type-aware linting
+    - **React hooks ESLint plugin** - Hooks linting
+  </Tab>
+</Tabs>
+
+## Live demo
+
+Experience the portfolio live at [jewoolafavour.vercel.app](https://jewoolafavour.vercel.app/)
+
+<Tip>
+The portfolio is optimized for both desktop and mobile devices, with a responsive layout that adapts to different screen sizes.
+</Tip>
+
+## Project structure
+
+The project follows a clean, organized structure:
+
+```
+favour-portfolio-v1/
+├── src/
+│   ├── components/
+│   │   ├── Navigation.tsx
+│   │   └── sections/
+│   │       ├── About.tsx
+│   │       ├── Experience.tsx
+│   │       └── Projects.tsx
+│   ├── routes/
+│   ├── screen/
+│   ├── test/
+│   ├── types/
+│   ├── App.tsx
+│   └── main.tsx
+├── public/
+├── package.json
+├── tailwind.config.js
+├── tsconfig.json
+└── vite.config.js
+```
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get the portfolio running locally in minutes
+  </Card>
+  <Card title="Customization" icon="palette" href="/customization/content">
+    Learn how to customize the portfolio for your needs
+  </Card>
+</CardGroup>

@@ -1,0 +1,294 @@
+---
+title: 'Styling & Theme Customization'
+description: 'Learn how to customize colors, fonts, and Tailwind CSS configuration for your portfolio'
+---
+
+## Overview
+
+The Favour Portfolio uses Tailwind CSS with a custom color palette and typography system. All styling is centralized in two main files:
+
+- `tailwind.config.js` - Tailwind configuration with custom theme extensions
+- `src/index.css` - Global styles, CSS variables, and custom components
+
+## Custom Color Palette
+
+The portfolio uses a carefully crafted dark theme with the following color scheme:
+
+### Color Values
+
+All colors are defined in both `tailwind.config.js` and `src/index.css` for consistency:
+
+```js title="tailwind.config.js"
+colors: {
+  navy: "#0e172a",          // Primary background
+  "navy-light": "#112240",  // Hover states, card backgrounds
+  slate: "#8892b0",          // Body text
+  "slate-light": "#a8b2d1", // Secondary text
+  "slate-lightest": "#ccd6f6", // Headings, emphasized text
+  teal: "#64ffda",           // Accent color (links, highlights)
+  white: "#e6f1ff",          // Pure white text
+}
+```
+
+### Color Usage Guide
+
+- **navy** (`#0e172a`) - Main page background
+- **navy-light** (`#112240`) - Card hover states, elevated surfaces
+- **slate** (`#8892b0`) - Default body text color
+- **slate-light** (`#a8b2d1`) - Muted text, captions
+- **slate-lightest** (`#ccd6f6`) - Headings, important text
+- **teal** (`#64ffda`) - Links, accents, skill tags, active states
+- **white** (`#e6f1ff`) - High-contrast text when needed
+
+## Changing Colors
+
+<Steps>
+  <Step title="Update Tailwind Config">
+    Open `tailwind.config.js` and modify the colors in the `extend` section:
+
+    ```js title="tailwind.config.js"
+    theme: {
+      extend: {
+        colors: {
+          // Replace these values with your preferred colors
+          teal: "#00d9ff", // Change accent color
+          navy: "#1a1a2e", // Change background
+          // ... other colors
+        },
+      },
+    }
+    ```
+  </Step>
+
+  <Step title="Update CSS Variables">
+    Update the corresponding CSS variables in `src/index.css` to match:
+
+    ```css title="src/index.css"
+    @layer base {
+      :root {
+        --teal: #00d9ff;
+        --navy: #1a1a2e;
+        /* ... other variables */
+      }
+    }
+    ```
+  </Step>
+
+  <Step title="Rebuild Your Project">
+    Restart your development server to see the changes:
+
+    ```bash
+    npm run dev
+    ```
+  </Step>
+</Steps>
+
+<Note>
+  Keep the color values in `tailwind.config.js` and `src/index.css` synchronized to ensure consistency across your application.
+</Note>
+
+## Typography Customization
+
+### Font Families
+
+The portfolio uses two font families:
+
+```js title="tailwind.config.js"
+fontFamily: {
+  sans: ["Inter", "system-ui", "sans-serif"],
+  mono: ["SF Mono", "Fira Code", "Fira Mono", "Roboto Mono", "monospace"],
+}
+```
+
+- **sans** - Used for all body text and headings (Inter font)
+- **mono** - Available for code snippets or monospace text needs
+
+### Changing Fonts
+
+<Steps>
+  <Step title="Import New Font">
+    Replace the Google Fonts import in `src/index.css`:
+
+    ```css title="src/index.css"
+    /* Replace this line */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    /* With your preferred font */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+    ```
+  </Step>
+
+  <Step title="Update Tailwind Config">
+    Update the font family in `tailwind.config.js`:
+
+    ```js title="tailwind.config.js"
+    fontFamily: {
+      sans: ["Poppins", "system-ui", "sans-serif"],
+    }
+    ```
+  </Step>
+
+  <Step title="Update Base Styles">
+    Modify the body font family in `src/index.css` if needed:
+
+    ```css title="src/index.css"
+    body {
+      font-family: 'Poppins', sans-serif;
+      @apply bg-navy text-slate;
+    }
+    ```
+  </Step>
+</Steps>
+
+## Custom Animations
+
+The portfolio includes a custom floating animation:
+
+```css title="src/index.css"
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+```
+
+### Adding New Animations
+
+You can add custom animations in the `src/index.css` file:
+
+```css title="src/index.css"
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+```
+
+## Custom Scrollbar
+
+The portfolio features a custom-styled scrollbar that matches the theme:
+
+```css title="src/index.css"
+::-webkit-scrollbar {
+  @apply w-3;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-navy;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-navy-light rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate;
+}
+```
+
+### Customizing the Scrollbar
+
+Modify these properties to change the scrollbar appearance:
+
+- Change `w-3` to adjust width
+- Update background colors using Tailwind utilities
+- Add `border` or `shadow` utilities for more styling
+
+## Tailwind Plugin
+
+The project uses the `tailwindcss-animate` plugin for additional animation utilities:
+
+```js title="tailwind.config.js"
+plugins: [require("tailwindcss-animate")],
+```
+
+This enables animations like `animate-spin`, `animate-pulse`, and transition utilities used throughout the components.
+
+## Global Styles
+
+Key global styles applied in `src/index.css`:
+
+```css title="src/index.css"
+html {
+  scroll-behavior: smooth; // Smooth scrolling for anchor links
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  @apply bg-navy text-slate; // Default background and text colors
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-bold text-slate-lightest; // All headings are bold and light
+}
+```
+
+## Dark Mode Support
+
+The Tailwind config includes dark mode support:
+
+```js title="tailwind.config.js"
+darkMode: ["class"],
+```
+
+This is configured for class-based dark mode, though the current theme is dark by default. You can implement a light/dark toggle by:
+
+1. Adding a theme toggle button
+2. Using `dark:` prefix in Tailwind classes
+3. Managing the `dark` class on the root element
+
+<Warning>
+  After changing colors or fonts, make sure to test all components to ensure proper contrast ratios for accessibility. Use browser DevTools to check WCAG compliance.
+</Warning>
+
+## Best Practices
+
+- **Consistency** - Always update both `tailwind.config.js` and `src/index.css` when changing colors
+- **Accessibility** - Maintain sufficient contrast ratios (at least 4.5:1 for body text)
+- **Performance** - Limit Google Fonts to only the weights you actually use
+- **Testing** - Check your changes across different screen sizes and browsers
+
+## Common Customizations
+
+### Example: Changing to a Blue Accent
+
+```js title="tailwind.config.js"
+colors: {
+  // ... other colors
+  teal: "#3b82f6", // Changed from teal to blue
+}
+```
+
+### Example: Adding a New Color
+
+```js title="tailwind.config.js"
+colors: {
+  // ... existing colors
+  purple: "#a855f7",
+  "purple-light": "#c084fc",
+}
+```
+
+Then use it in your components:
+
+```tsx
+<div className="bg-purple text-purple-light">
+  Custom purple section
+</div>
+```
